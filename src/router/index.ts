@@ -6,7 +6,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/{{ service.data_domains.controls[0] | lower }}s'
+      redirect: '/suppliers'
     },
     {
       path: '/login',
@@ -14,63 +14,85 @@ const router = createRouter({
       component: () => import('@/pages/LoginPage.vue'),
       meta: { requiresAuth: false }
     },
-    {% for item in service.data_domains.controls %}
-    // Control domain: {{ item }}
+    
+    // Control domain: Supplier
     {
-      path: '/{{ item | lower }}s',
-      name: '{{ item }}s',
-      component: () => import('@/pages/{{ item }}sListPage.vue'),
+      path: '/suppliers',
+      name: 'Suppliers',
+      component: () => import('@/pages/SuppliersListPage.vue'),
       meta: { requiresAuth: true }
     },
     {
-      path: '/{{ item | lower }}s/new',
-      name: '{{ item }}New',
-      component: () => import('@/pages/{{ item }}NewPage.vue'),
+      path: '/suppliers/new',
+      name: 'SupplierNew',
+      component: () => import('@/pages/SupplierNewPage.vue'),
       meta: { requiresAuth: true }
     },
     {
-      path: '/{{ item | lower }}s/:id',
-      name: '{{ item }}Edit',
-      component: () => import('@/pages/{{ item }}EditPage.vue'),
+      path: '/suppliers/:id',
+      name: 'SupplierEdit',
+      component: () => import('@/pages/SupplierEditPage.vue'),
       meta: { requiresAuth: true }
     },
-    {% endfor %}
-    {% for item in service.data_domains.creates %}
-    // Create domain: {{ item }}
+    
+    
+    
+    // Consume domain: Organization
     {
-      path: '/{{ item | lower }}s',
-      name: '{{ item }}s',
-      component: () => import('@/pages/{{ item }}sListPage.vue'),
-      meta: { requiresAuth: true }
-    },
-    {
-      path: '/{{ item | lower }}s/new',
-      name: '{{ item }}New',
-      component: () => import('@/pages/{{ item }}NewPage.vue'),
+      path: '/organizations',
+      name: 'Organizations',
+      component: () => import('@/pages/OrganizationsListPage.vue'),
       meta: { requiresAuth: true }
     },
     {
-      path: '/{{ item | lower }}s/:id',
-      name: '{{ item }}View',
-      component: () => import('@/pages/{{ item }}ViewPage.vue'),
+      path: '/organizations/:id',
+      name: 'OrganizationView',
+      component: () => import('@/pages/OrganizationViewPage.vue'),
       meta: { requiresAuth: true }
     },
-    {% endfor %}
-    {% for item in service.data_domains.consumes %}
-    // Consume domain: {{ item }}
+    
+    // Consume domain: Product
     {
-      path: '/{{ item | lower }}s',
-      name: '{{ item }}s',
-      component: () => import('@/pages/{{ item }}sListPage.vue'),
+      path: '/products',
+      name: 'Products',
+      component: () => import('@/pages/ProductsListPage.vue'),
       meta: { requiresAuth: true }
     },
     {
-      path: '/{{ item | lower }}s/:id',
-      name: '{{ item }}View',
-      component: () => import('@/pages/{{ item }}ViewPage.vue'),
+      path: '/products/:id',
+      name: 'ProductView',
+      component: () => import('@/pages/ProductViewPage.vue'),
       meta: { requiresAuth: true }
     },
-    {% endfor %}
+    
+    // Consume domain: Alert
+    {
+      path: '/alerts',
+      name: 'Alerts',
+      component: () => import('@/pages/AlertsListPage.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/alerts/:id',
+      name: 'AlertView',
+      component: () => import('@/pages/AlertViewPage.vue'),
+      meta: { requiresAuth: true }
+    },
+    
+    // Consume domain: Analytics
+    {
+      path: '/analyticss',
+      name: 'Analyticss',
+      component: () => import('@/pages/AnalyticssListPage.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/analyticss/:id',
+      name: 'AnalyticsView',
+      component: () => import('@/pages/AnalyticsViewPage.vue'),
+      meta: { requiresAuth: true }
+    },
+    
     // Admin route
     {
       path: '/admin',
@@ -94,7 +116,7 @@ router.beforeEach((to, _from, next) => {
   const requiredRole = to.meta.requiresRole as string | undefined
   if (requiredRole && !hasStoredRole(requiredRole)) {
     // Redirect to default page if user doesn't have required role
-    next({ name: '{{ service.data_domains.controls[0] }}s' })
+    next({ name: 'Suppliers' })
     return
   }
   
@@ -102,7 +124,7 @@ router.beforeEach((to, _from, next) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.path === '/login' ? '{{info.name}} Login' : '{{service.name | capitalize}}'
+  document.title = to.path === '/login' ? 'Velocity Chain Login' : 'Suppliers'
 })
 
 export default router

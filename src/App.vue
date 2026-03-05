@@ -7,7 +7,7 @@
         data-automation-id="nav-drawer-toggle"
         aria-label="Open navigation drawer"
       />
-      <v-app-bar-title>{{service.name | capitalize}}</v-app-bar-title>
+      <v-app-bar-title>Suppliers</v-app-bar-title>
     </v-app-bar>
 
     <v-navigation-drawer
@@ -16,49 +16,57 @@
       temporary
     >
       <v-list density="compact" nav>
-        {% for item in service.data_domains.controls %}
-        <v-list-subheader>{{ item | upper }} DOMAIN</v-list-subheader>
+        
+        <v-list-subheader>SUPPLIER DOMAIN</v-list-subheader>
         <v-list-item
-          to="/{{ item | lower }}s"
+          to="/suppliers"
           prepend-icon="mdi-view-list"
-          title="List {{ item }}s"
-          data-automation-id="nav-{{ item | lower }}s-list-link"
+          title="List Suppliers"
+          data-automation-id="nav-suppliers-list-link"
         />
         <v-list-item
-          to="/{{ item | lower }}s/new"
+          to="/suppliers/new"
           prepend-icon="mdi-plus"
-          title="New {{ item }}"
-          data-automation-id="nav-{{ item | lower }}s-new-link"
+          title="New Supplier"
+          data-automation-id="nav-suppliers-new-link"
         />
 
         <v-divider class="my-2" />
-        {% endfor %}
-        {% for item in service.data_domains.creates %}
-        <v-list-subheader>{{ item | upper }} DOMAIN</v-list-subheader>
+        
+        
+        
+        <v-list-subheader>ORGANIZATION DOMAIN</v-list-subheader>
         <v-list-item
-          to="/{{ item | lower }}s"
+          to="/organizations"
           prepend-icon="mdi-view-list"
-          title="List {{ item }}s"
-          data-automation-id="nav-{{ item | lower }}s-list-link"
+          title="List Organizations"
+          data-automation-id="nav-organizations-list-link"
         />
+        
+        <v-list-subheader>PRODUCT DOMAIN</v-list-subheader>
         <v-list-item
-          to="/{{ item | lower }}s/new"
-          prepend-icon="mdi-plus"
-          title="New {{ item }}"
-          data-automation-id="nav-{{ item | lower }}s-new-link"
-        />
-
-        <v-divider class="my-2" />
-        {% endfor %}
-        {% for item in service.data_domains.consumes %}
-        <v-list-subheader>{{ item | upper }} DOMAIN</v-list-subheader>
-        <v-list-item
-          to="/{{ item | lower }}s"
+          to="/products"
           prepend-icon="mdi-view-list"
-          title="List {{ item }}s"
-          data-automation-id="nav-{{ item | lower }}s-list-link"
+          title="List Products"
+          data-automation-id="nav-products-list-link"
         />
-        {% endfor %}
+        
+        <v-list-subheader>ALERT DOMAIN</v-list-subheader>
+        <v-list-item
+          to="/alerts"
+          prepend-icon="mdi-view-list"
+          title="List Alerts"
+          data-automation-id="nav-alerts-list-link"
+        />
+        
+        <v-list-subheader>ANALYTICS DOMAIN</v-list-subheader>
+        <v-list-item
+          to="/analyticss"
+          prepend-icon="mdi-view-list"
+          title="List Analyticss"
+          data-automation-id="nav-analyticss-list-link"
+        />
+        
       </v-list>
 
       <template v-slot:append>
